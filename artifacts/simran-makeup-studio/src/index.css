@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --font-sans: var(--app-font-sans);
+  --font-serif: var(--app-font-serif);
+  --font-mono: var(--app-font-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  /* Ivory / Cream Base */
+  --background: 34 50% 97%;
+  --foreground: 0 0% 10%;
+  --border: 34 20% 85%;
+  --input: 34 20% 85%;
+  --ring: 350 33% 57%; /* Rose gold ring */
+
+  --card: 34 60% 99%;
+  --card-foreground: 0 0% 10%;
+  --card-border: 34 20% 85%;
+
+  --popover: 34 60% 99%;
+  --popover-foreground: 0 0% 10%;
+  --popover-border: 34 20% 85%;
+
+  /* Rose Gold Primary: #B76E79 */
+  --primary: 350 33% 57%;
+  --primary-foreground: 0 0% 100%;
+
+  /* Gold Secondary: #D4AF37 */
+  --secondary: 46 65% 52%;
+  --secondary-foreground: 0 0% 10%;
+
+  /* Soft Pink Muted: #F9E4E8 */
+  --muted: 348 55% 93%;
+  --muted-foreground: 0 0% 40%;
+
+  /* Blush Accent: #F5C6CB */
+  --accent: 353 66% 87%;
+  --accent-foreground: 0 0% 20%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+
+  --app-font-sans: 'Poppins', sans-serif;
+  --app-font-serif: 'Playfair Display', serif;
+  --app-font-mono: Menlo, monospace;
+  --radius: 0.5rem;
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+.dark {
+  /* Deep Charcoal Base */
+  --background: 0 0% 10%;
+  --foreground: 34 50% 97%;
+  --border: 0 0% 20%;
+  --input: 0 0% 20%;
+  --ring: 350 33% 57%;
+
+  --card: 0 0% 13%;
+  --card-foreground: 34 50% 97%;
+  --card-border: 0 0% 20%;
+
+  --popover: 0 0% 13%;
+  --popover-foreground: 34 50% 97%;
+  --popover-border: 0 0% 20%;
+
+  /* Rose Gold Primary */
+  --primary: 350 33% 57%;
+  --primary-foreground: 0 0% 100%;
+
+  /* Gold Secondary */
+  --secondary: 46 65% 52%;
+  --secondary-foreground: 0 0% 10%;
+
+  --muted: 0 0% 20%;
+  --muted-foreground: 0 0% 70%;
+
+  --accent: 0 0% 20%;
+  --accent-foreground: 34 50% 97%;
+
+  --destructive: 0 62% 30%;
+  --destructive-foreground: 34 50% 97%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply font-sans antialiased bg-background text-foreground transition-colors duration-300;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
